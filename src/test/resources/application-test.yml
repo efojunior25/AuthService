@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:auth_service_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  security:
+    bcrypt-strength: 4
+    jwt:
+      secret: test-only-super-secret-signing-key-with-at-least-32-characters!!
+      issuer: auth-service-test
+      access-token-ttl-seconds: 300
+      refresh-token-ttl-seconds: 3600
+    rate-limit:
+      enabled: true
+      max-requests: 50
+      window-seconds: 60
+      trust-proxy-headers: true
+  bootstrap-admin:
+    enabled: false
